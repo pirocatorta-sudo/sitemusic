@@ -1,0 +1,331 @@
+body {
+  background-color: var(--back-ld);
+  transition: background-color 0.3s ;
+}
+  
+  #title {
+  font-family: "Bungee", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+  display: flex;
+  text-align: center;
+  justify-content: center;
+  align-items: center;
+  color: var(--txt-ld);
+}
+
+.controls {
+  display: flex;
+  text-align: center;
+  justify-content: center;
+  align-items: center;
+}
+
+#artist {
+  font-family: "Bangers", system-ui;
+  font-weight: 400;
+  font-style: normal;
+  display: flex;
+  text-align: center;
+  justify-content: center;
+  align-items: center;
+  color: var(--txt-ld);
+}
+.separator {
+    border: 0;
+    height: 1px;
+    background: #eee;
+    margin: 25px 0 15px 0;
+}
+
+/* Área de Inputs */
+.inputs-container {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* Esconder o input file padrão e criar um botão bonito */
+input[type="file"] {
+    display: none;
+}
+
+.custom-file-upload {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 13rem;
+  margin: 0 auto;
+  overflow: hidden;
+  height: 3rem;
+  background-size: 300% 300%;
+  cursor: pointer;
+  backdrop-filter: blur(1rem);
+  border-radius: 5rem;
+  transition: 0.5s;
+  animation: gradient_301 5s ease infinite;
+  border: double 4px transparent;
+  background-image: linear-gradient(#212121, #212121),
+    linear-gradient(
+      137.48deg,
+      #ffdb3b 10%,
+      #fe53bb 45%,
+      #8f51ea 67%,
+      #0044ff 87%
+    );
+  background-origin: border-box;
+  background-clip: content-box, border-box;
+}
+
+#container-stars {
+  position: absolute;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  transition: 0.5s;
+  backdrop-filter: blur(1rem);
+  border-radius: 5rem;
+}
+
+label {
+  z-index: 2;
+  font-family: "Avalors Personal Use";
+  font-size: 12px;
+  letter-spacing: 5px;
+  color: #ffffff;
+  text-shadow: 0 0 4px white;
+}
+
+.custom-file-upload span {
+    position: relative;
+    z-index: 3;
+}
+
+#glow {
+  position: absolute;
+  display: flex;
+  width: 12rem;
+}
+
+.circle {
+  width: 100%;
+  height: 30px;
+  filter: blur(2rem);
+  animation: pulse_3011 4s infinite;
+  z-index: -1;
+}
+
+.circle:nth-of-type(1) {
+  background: rgba(254, 83, 186, 0.636);
+}
+
+.circle:nth-of-type(2) {
+  background: rgba(142, 81, 234, 0.704);
+}
+
+.custom-file-upload:hover #container-stars {
+  z-index: 1;
+  background-color: #212121;
+}
+
+.custom-file-upload:hover {
+  transform: scale(1.1);
+}
+
+.custom-file-upload:active {
+  border: double 4px #fe53bb;
+  background-origin: border-box;
+  background-clip: content-box, border-box;
+  animation: none;
+}
+
+.custom-file-upload:active .circle {
+  background: #fe53bb;
+}
+
+#stars {
+  position: relative;
+  background: transparent;
+  width: 200rem;
+  height: 200rem;
+}
+
+#stars::after {
+  content: "";
+  position: absolute;
+  top: -10rem;
+  left: -100rem;
+  width: 100%;
+  height: 100%;
+  animation: animStarRotate 90s linear infinite;
+}
+
+#stars::after {
+  background-image: radial-gradient(#ffffff 1px, transparent 1%);
+  background-size: 50px 50px;
+}
+
+#stars::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -50%;
+  width: 170%;
+  height: 500%;
+  animation: animStar 60s linear infinite;
+}
+
+#stars::before {
+  background-image: radial-gradient(#ffffff 1px, transparent 1%);
+  background-size: 50px 50px;
+  opacity: 0.5;
+}
+
+@keyframes animStar {
+  from {
+    transform: translateY(0);
+  }
+
+  to {
+    transform: translateY(-135rem);
+  }
+}
+
+@keyframes animStarRotate {
+  from {
+    transform: rotate(360deg);
+  }
+
+  to {
+    transform: rotate(0);
+  }
+}
+
+@keyframes gradient_301 {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes pulse_3011 {
+  0% {
+    transform: scale(0.75);
+    box-shadow: 0 0 0 0 rgba(0, 0, 0, 0.7);
+  }
+
+  70% {
+    transform: scale(1);
+    box-shadow: 0 0 0 10px rgba(0, 0, 0, 0);
+  }
+
+  100% {
+    transform: scale(0.75);
+    box-shadow: 0 0 0 0 rgba(0, 0, 0, 0);
+  }
+}
+/*cd*/
+.vinil-container {
+    display: flex;
+    justify-content: center;
+    margin: 0 auto;
+    margin: 20px 0;
+}
+
+.vinil {
+    width: 250px;
+    animation: girar 3s linear infinite;
+    animation-play-state: paused; /* começa parado */
+}
+
+@keyframes girar {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+
+/* Grupo do Input de Link */
+.link-input-group {
+    display: flex;
+    gap: 5px;
+}
+
+#link-input {
+    flex: 1;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    outline: none;
+    font-size: 13px;
+}
+
+#load-link-btn {
+    background-color: #df4723;
+    color: white;
+    border: none;
+    padding: 0 15px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+#load-link-btn:hover {
+    background-color: #b83516;
+}
+
+:root {
+  --back-ld: #000000;
+  --btn-bg: #05caec;
+  --btn-ret: #05fd26;
+  --txt-ld: #f7f7f7;
+}
+
+:root.light-mode {
+  --back-ld: #ffffff;
+  --btn-bg: #0c035ea8;
+  --btn-ret: #04570f;
+  --txt-ld: #000000;
+}
+
+.temabotao {
+  background-color: var(--btn-bg);
+  padding: 8px;              
+  border-radius: 50%;        
+  cursor: pointer;
+  transition: transform 0.2s, background-color 0.3s;
+}
+
+.temabotao .coco-svg {
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+
+.icon-java {
+  width: 24px;          /* Tamanho ideal para ícones de menu/cards */
+  height: 24px;
+  color: var(--btn-bg);       /* Uma cor laranja/quente clássica do Java, ou use var(--text-color) */
+  vertical-align: middle; /* Alinha perfeitamente se estiver do lado de um texto */
+  transition: color 0.2s;
+}
+
+/* Se quiser um efeito acendendo ao passar o mouse */
+.icon-java:hover {
+  color: var(--btn-ret);
+}
